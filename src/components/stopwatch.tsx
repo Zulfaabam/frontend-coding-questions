@@ -1,4 +1,4 @@
-import React, { useRef, useState } from 'react'
+import { useRef, useState } from 'react'
 
 function Stopwatch() {
   const [time, setTime] = useState(0)
@@ -28,27 +28,32 @@ function Stopwatch() {
   function reset() {
     setIsRunning(false)
     setTime(0)
+    if (intervalRef.current) {
+      clearInterval(intervalRef.current)
+      intervalRef.current = null
+    }
   }
 
   return (
     <div className='flex gap-2 items-center'>
       <button
-        className='bg-slate-100 text-slate-900 px-2 py-1 rounded-md'
+        className='bg-slate-100 text-slate-900 px-2 py-1 rounded-md cursor-pointer disabled:bg-slate-100/70'
         onClick={start}
         disabled={isRunning}
       >
         Start
       </button>
       <button
-        className='bg-slate-100 text-slate-900 px-2 py-1 rounded-md'
+        className='bg-slate-100 text-slate-900 px-2 py-1 rounded-md cursor-pointer disabled:bg-slate-100/70'
         onClick={stop}
         disabled={!isRunning}
       >
         Stop
       </button>
       <button
-        className='bg-slate-100 text-slate-900 px-2 py-1 rounded-md'
+        className='bg-slate-100 text-slate-900 px-2 py-1 rounded-md cursor-pointer disabled:bg-slate-100/70'
         onClick={reset}
+        disabled={time === 0 && !isRunning}
       >
         Reset
       </button>
